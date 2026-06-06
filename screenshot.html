@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPR Toolkit — Screenshot</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: #e8e7e5; display: flex; justify-content: center; padding: 32px 16px; }
+.frame { width: 1280px; display: flex; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.18); }
+
+/* ── Sidebar ───────────────────────────────────────────────────── */
+.sidebar {
+  width: 260px; min-height: 780px; background: #141414; color: #ccc;
+  padding: 28px 20px; flex-shrink: 0; display: flex; flex-direction: column;
+}
+.sidebar-brand { font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+.sidebar-sub { font-size: 11px; color: #666; line-height: 1.5; margin-bottom: 24px; }
+.sidebar-divider { border: none; border-top: 1px solid #2a2a2a; margin: 16px 0; }
+.sidebar-label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; font-weight: 500; }
+.sidebar-select {
+  width: 100%; background: #1e1e1e; border: 1px solid #333; border-radius: 6px;
+  color: #ccc; font-family: 'DM Sans', sans-serif; font-size: 13px;
+  padding: 8px 10px; margin-bottom: 14px; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23666'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+}
+.sidebar-footer { margin-top: auto; font-family: 'DM Mono', monospace; font-size: 10px; color: #444; }
+
+/* ── Controls panel ────────────────────────────────────────────── */
+.controls {
+  width: 0; /* hidden in this view — browse tab shows full width grid */
+}
+
+/* ── Main content ──────────────────────────────────────────────── */
+.main {
+  flex: 1; background: #fbfaf8; padding: 28px 32px; overflow: hidden;
+}
+.tabs { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 2px solid #e5e5e5; }
+.tab {
+  font-family: 'DM Mono', monospace; font-size: 13px; padding: 10px 20px;
+  color: #888; cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -2px; transition: all 0.15s;
+}
+.tab.active { color: #d94f2a; border-bottom-color: #d94f2a; font-weight: 500; }
+.tab:hover { color: #555; }
+
+.tool-count { font-size: 13px; color: #555; margin-bottom: 20px; }
+.tool-count strong { color: #222; }
+
+/* ── Season header ─────────────────────────────────────────────── */
+.season-header {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: #999;
+  padding: 12px 0 8px; border-top: 1px solid #e5e5e5; margin-top: 18px;
+  display: flex; align-items: baseline; gap: 8px;
+}
+.season-header:first-of-type { margin-top: 0; border-top: none; }
+.season-num { font-weight: 600; color: #aaa; }
+.season-name { color: #888; }
+
+/* ── Tool grid ─────────────────────────────────────────────────── */
+.tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.tool-card {
+  border: 1px solid #e5e5e5; border-left-width: 3px; border-radius: 8px;
+  padding: 14px 16px; background: #fff; transition: box-shadow 0.15s;
+}
+.tool-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.card-r1 { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
+.card-num { font-family: 'DM Mono', monospace; font-size: 10px; color: #bbb; }
+.card-name { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 600; color: #222; }
+.card-desc { font-size: 12px; color: #666; line-height: 1.45; margin-bottom: 8px; }
+
+/* ── Chips ──────────────────────────────────────────────────────── */
+.chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip {
+  font-size: 10px; padding: 1px 7px; border-radius: 4px;
+  font-family: 'DM Sans', sans-serif; font-weight: 500; line-height: 1.7;
+}
+.chip-q { background: #e6f1fb; color: #185fa5; }
+.chip-n { background: #faeeda; color: #854f0b; }
+.chip-m { background: #f1efe8; color: #5f5e5a; }
+.chip-s { background: #f5f5f5; color: #999; }
+.chip-p { background: #e1f5ee; color: #0f6e56; }
+.chip-ai { background: #e6f1fb; color: #185fa5; }
+.chip-ac { background: #faeeda; color: #854f0b; }
+.chip-ld { background: #faece7; color: #993c1d; }
+
+/* ── Stats bar ─────────────────────────────────────────────────── */
+.stats-bar {
+  display: flex; gap: 12px; margin-bottom: 24px;
+}
+.stat-box {
+  flex: 1; text-align: center; background: #fff; border: 1px solid #e5e5e5;
+  border-radius: 8px; padding: 16px 8px;
+}
+.stat-num { font-family: 'DM Mono', monospace; font-size: 28px; font-weight: 700; color: #d94f2a; }
+.stat-lbl { font-size: 11px; color: #999; margin-top: 2px; }
+
+/* ── Credit ────────────────────────────────────────────────────── */
+.credit {
+  font-family: 'DM Mono', monospace; font-size: 10px; color: #bbb;
+  text-align: center; margin-top: 24px; padding-top: 16px;
+  border-top: 1px solid #e5e5e5;
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-brand">🔬 CPR Toolkit</div>
+    <div class="sidebar-sub">Meta-package for the CPR Orbital ecosystem<br>40 tools · 6 seasons · Mar – May 2026</div>
+    <hr class="sidebar-divider">
+    <div class="sidebar-label">Season</div>
+    <div class="sidebar-select">All</div>
+    <div class="sidebar-label">Method</div>
+    <div class="sidebar-select">All</div>
+    <div class="sidebar-label">Audience</div>
+    <div class="sidebar-select">All</div>
+    <hr class="sidebar-divider">
+    <div class="sidebar-footer">CPR Orbital · kgkazakos.github.io</div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active">Browse</div>
+      <div class="tab">Suggest</div>
+      <div class="tab">Doctor</div>
+      <div class="tab">Stats</div>
+    </div>
+
+    <!-- Stats summary -->
+    <div class="stats-bar">
+      <div class="stat-box"><div class="stat-num">40</div><div class="stat-lbl">Total tools</div></div>
+      <div class="stat-box"><div class="stat-num">40</div><div class="stat-lbl">Publishable</div></div>
+      <div class="stat-box"><div class="stat-num">6</div><div class="stat-lbl">Seasons</div></div>
+      <div class="stat-box"><div class="stat-num">5</div><div class="stat-lbl">Stack components</div></div>
+    </div>
+
+    <div class="tool-count"><strong>40</strong> of 40 tools shown</div>
+
+    <!-- S1 -->
+    <div class="season-header"><span class="season-num">S1</span><span class="season-name">Signal starters</span></div>
+    <div class="tool-grid">
+      <div class="tool-card" style="border-left-color:#1D9E75">
+        <div class="card-r1"><span class="card-num">#1</span><span class="card-name">transcript-cleaner</span></div>
+        <div class="card-desc">Fixes diarization errors, speaker gaps and messy turn-taking in raw transcripts</div>
+        <div class="chips"><span class="chip chip-q">Qual</span><span class="chip chip-s">CLI</span><span class="chip chip-p">Practitioners</span></div>
+      </div>
+      <div class="tool-card" style="border-left-color:#1D9E75">
+        <div class="card-r1"><span class="card-num">#2</span><span class="card-name">uxr-prompt-pack</span></div>
+        <div class="card-desc">Versioned LLM prompt library for UX research tasks, with built-in output evals</div>
+        <div class="chips"><span class="chip chip-q">Qual</span><span class="chip chip-s">CLI</span><span class="chip chip-s">Evals</span><span class="chip chip-p">Practitioners</span><span class="chip chip-ai">AI / ML</span></div>
+      </div>
+      <div class="tool-card" style="border-left-color:#1D9E75">
+        <div class="card-r1"><span class="card-num">#3</span><span class="card-name">qual-sniffer</span></div>
+        <div class="card-desc">Detects methodological weaknesses in discussion guides and research plans</div>
+        <div class="chips"><span class="chip chip-q">Qual</span><span class="chip chip-s">CLI</span><span class="chip chip-p">Practitioners</span></div>
+      </div>
+      <div class="tool-card" style="border-left-color:#1D9E75">
+        <div class="card-r1"><span class="card-num">#4</span><span class="card-name">survey-cleaner</span></div>
+        <div class="card-desc">Removes speeders, straight-liners and gibberish open-ends from raw survey exports</div>
+        <div class="chips"><span class="chip chip-n">Quant</span><span class="chip chip-s">CLI</span><span class="chip chip-p">Practitioners</span><span class="chip chip-ai">AI / ML</span></div>
+      </div>
+    </div>
+
+    <!-- S2 preview -->
+    <div class="season-header"><span class="season-num">S2</span><span class="season-name">Synthetic & simulation</span></div>
+    <div class="tool-grid">
+      <div class="tool-card" style="border-left-color:#7F77DD">
+        <div class="card-r1"><span class="card-num">#7</span><span class="card-name">guide-scorer</span></div>
+        <div class="card-desc">Scores a discussion guide across eight research quality dimensions with rationale</div>
+        <div class="chips"><span class="chip chip-q">Qual</span><span class="chip chip-s">DSPy</span><span class="chip chip-p">Practitioners</span></div>
+      </div>
+      <div class="tool-card" style="border-left-color:#7F77DD">
+        <div class="card-r1"><span class="card-num">#9</span><span class="card-name">synthetic-participants</span></div>
+        <div class="card-desc">Generates richly profiled synthetic UX research participants with behavioural depth</div>
+        <div class="chips"><span class="chip chip-q">Qual</span><span class="chip chip-s">LangChain</span><span class="chip chip-p">Practitioners</span><span class="chip chip-ai">AI / ML</span><span class="chip chip-ac">Academic</span></div>
+      </div>
+    </div>
+
+    <!-- S6 preview -->
+    <div class="season-header"><span class="season-num">S6</span><span class="season-name">Pre-study & impact</span></div>
+    <div class="tool-grid">
+      <div class="tool-card" style="border-left-color:#854F0B">
+        <div class="card-r1"><span class="card-num">#34</span><span class="card-name">pii-scrubber</span></div>
+        <div class="card-desc">De-identifies transcripts and research data — PII detection and redaction as a risk-reduction measure</div>
+        <div class="chips"><span class="chip chip-q">Qual</span><span class="chip chip-s">CLI</span><span class="chip chip-p">Practitioners</span><span class="chip chip-ac">Academic</span></div>
+      </div>
+      <div class="tool-card" style="border-left-color:#854F0B">
+        <div class="card-r1"><span class="card-num">#38</span><span class="card-name">insight-ledger</span></div>
+        <div class="card-desc">Logs which insights influenced product decisions — closes the research-to-impact loop</div>
+        <div class="chips"><span class="chip chip-m">Mixed</span><span class="chip chip-s">Streamlit</span><span class="chip chip-ld">Leadership</span><span class="chip chip-ac">Academic</span></div>
+      </div>
+    </div>
+
+    <div class="credit">CPR Toolkit · Capstone meta-package · 40 of 40 · CPR Orbital / kgkazakos.github.io</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+Forty tools across six seasons, shipping almost daily since March. That's the CPR Orbital project — open-source Python packages for AI-native product research.
+
+But having forty separate pip installs is its own problem. Which tool handles Kano analysis? Which one cleans transcripts? Which ones work together for a mixed-methods study? The ecosystem grew faster than anyone's mental model of it.
+
+cpr-toolkit is the capstone meta-package. One install that gives you a registry, a doctor, and a suggest engine for the entire suite.
+
+What it does:
+
+- **Registry** — canonical metadata for all 40 tools: season, method type, audiences, stack, publication status
+- **cpr doctor** — checks which tools are installed and importable in your environment, with version reporting
+- **cpr suggest** — describe a research task in natural language and get ranked tool recommendations
+- **cpr list / info / stats** — browse, filter, and inspect the full ecosystem from the terminal
+- **Streamlit dashboard** — visual interface for browsing, suggesting, and health-checking
+
+The architecture follows the same principle as every other orbital tool: rule-based core, LLM additive. The suggest engine works entirely offline via keyword matching against tool descriptions. When an API key is detected (Claude, Gemini, or OpenAI), it routes through LiteLLM for richer semantic matching. No key required. --no-llm always available.
+
+One concern I expect: "Why build a meta-package for tools most people will use individually?"
+
+Fair. But research teams don't use one tool — they chain them. Clean transcripts, extract JTBD statements, scaffold a journey map, generate a stakeholder brief. The toolkit's registry makes that pipeline discoverable. The doctor makes it auditable. The suggest engine makes it navigable for practitioners who don't know the 40-tool landscape yet.
+
+Every tool in the registry carries a publication status. PUBLISH means the tool has a public repo, green CI, completed IP audit, cleared naming review, and full documentation. This isn't just housekeeping — it's the structural gate that ensures the installable set has been deliberately cleared for public distribution.
+
+What's the right interface for discovering research tools — a CLI, a dashboard, or something else entirely?
+
+#UXResearch #ComputationalProductResearch #OpenSource #ProductResearch #ResearchOps
