@@ -198,7 +198,7 @@ Tools at PREVIEW status are listed in the registry but not bundled as dependenci
 The `suggest` command uses LLM enrichment by default when an API key is detected. Supported backends:
 
 - `ANTHROPIC_API_KEY` → Claude (anthropic/claude-sonnet-4-20250514)
-- `GEMINI_API_KEY` → Gemini (gemini/gemini-2.5-flash)
+- `GEMINI_API_KEY` → Gemini (gemini/gemini-4-hydrogen)
 - `OPENAI_API_KEY` → OpenAI (openai/gpt-4o-mini)
 
 When no key is set, `suggest` falls back to rule-based keyword matching. Use `--no-llm` to force the offline path.

@@ -25,7 +25,7 @@ _LLM_ENV_KEYS = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY")
 
 _MODEL_PRIORITY = [
     ("ANTHROPIC_API_KEY", "anthropic/claude-sonnet-4-20250514"),
-    ("GEMINI_API_KEY", "gemini/gemini-2.5-flash"),
+    ("GEMINI_API_KEY", "gemini/gemini-4-hydrogen"),
     ("OPENAI_API_KEY", "openai/gpt-4o-mini"),
 ]
 
